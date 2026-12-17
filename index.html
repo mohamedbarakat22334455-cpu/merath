@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة الميراث الشرعي — الفروض والعصبة والعول والرد</title>
+<meta name="description" content="حاسبة ميراث شرعي عربية دقيقة: تدخل الورثة فتظهر أنصبة كل وارث بالكسر والنسبة، مع خطوات الحل والفروض والعصبة والحجب والعول والرد، على المذهب الحنفي المعمول به في مصر.">
+<meta name="theme-color" content="#0b2e22">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حاسبة الميراث الشرعي">
+<meta property="og:description" content="احسب أنصبة الورثة بالتفصيل مع خطوات الحل: فروض، عصبة، حجب، عول، رد.">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2e22'/%3E%3Cpath d='M32 12 52 22v10c0 11-8 17-20 20-12-3-20-9-20-20V22z' fill='none' stroke='%23c8a24a' stroke-width='3'/%3E%3Cpath d='M32 24v18M24 33h16' stroke='%23c8a24a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#calc">تجاوز إلى الحاسبة</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#10402f"/>
+        <path d="M32 12 52 22v10c0 11-8 17-20 20-12-3-20-9-20-20V22z" fill="none" stroke="#c8a24a" stroke-width="3"/>
+        <path d="M32 24v18M24 33h16" stroke="#c8a24a" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><strong>حاسبة الميراث</strong><span>الفروض والعصبة والعول والرد</span></span>
+    </a>
+    <nav class="site-nav">
+      <a href="#calc">الحاسبة</a>
+      <a href="about.html">عن الحاسبة والمراجع</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="pill">على المذهب الحنفي المعمول به في قانون المواريث المصري</span>
+    <h1>احسب نصيب كل وارث في دقيقة</h1>
+    <p>حدّد الورثة الموجودين، وستظهر الأنصبة بالكسر والنسبة، ومعها خطوات الحل: الفروض، العصبة، الحجب، العول والرد. الحساب يجري في متصفحك، بلا تسجيل ولا إرسال بيانات.</p>
+  </div>
+</section>
+
+<main class="wrap layout" id="calc">
+  <section class="card" aria-labelledby="form-title">
+    <div class="card-head">
+      <h2 id="form-title">الورثة</h2>
+      <span class="hint">اختر من الموجود فقط</span>
+    </div>
+    <div class="card-body">
+      <form id="heirs-form" autocomplete="off"></form>
+      <div class="estate-row">
+        <label for="estate" style="font-size:14px">قيمة التركة (اختياري)</label>
+        <input id="estate" type="number" inputmode="decimal" min="0" step="any" placeholder="مثال: 1200000">
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="calc-btn">احسب الأنصبة</button>
+        <button class="btn btn-ghost" type="button" id="reset-btn">تفريغ</button>
+      </div>
+      <div class="examples">
+        جرّب مسألة جاهزة:
+        <div class="chips" id="examples"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card sticky" aria-labelledby="res-title" aria-live="polite">
+    <div class="card-head">
+      <h2 id="res-title">النتيجة</h2>
+      <span class="hint" id="res-hint"></span>
+    </div>
+    <div class="card-body" id="result">
+      <div class="placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#155e45" stroke-width="1.4" aria-hidden="true">
+          <path d="M4 4h16v16H4z" opacity=".35"/><path d="M8 9h8M8 13h8M8 17h5"/>
+        </svg>
+        <p>أدخل الورثة واضغط «احسب الأنصبة» لتظهر النتيجة هنا مع خطوات الحل.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>حاسبة الميراث الشرعي — نتائج إرشادية على المذهب الحنفي، والمسائل الخلافية تُنبَّه.</span>
+    <span><a href="about.html">المراجع وحدود الاستخدام</a></span>
+  </div>
+</footer>
+
+<script src="assets/engine.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
