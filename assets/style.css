@@ -134,3 +134,28 @@ footer.site-footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:sp
   .card{box-shadow:none;border:1px solid #bbb}
   .layout{grid-template-columns:1fr}
 }
+
+/* ===== دليل الشرح ===== */
+.guide{padding:8px 0 44px;max-width:940px;margin:0 auto}
+.guide-head h2{font-size:clamp(24px,3.4vw,32px);color:var(--green-900)}
+.guide-head p{color:#3d4b44;font-size:15.5px;margin:8px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.toc a{font-size:13px;text-decoration:none;color:var(--green-800);background:#eef3ee;border:1px solid #dbe6de;border-radius:999px;padding:6px 13px}
+.toc a:hover{background:#e2ece5}
+.guide .card{margin-top:16px;padding:20px 22px}
+.guide h3{font-size:20px;color:var(--green-800);margin:0 0 8px}
+.guide p,.guide li{font-size:15px;color:#33413a;line-height:1.85}
+.guide ul{padding-inline-start:22px;margin:8px 0}
+.guide table{width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:14px}
+.guide thead th{background:#eef3ee;color:var(--green-900);text-align:right;padding:9px 10px;border:1px solid #dfe7df;font-weight:700;font-size:13.5px}
+.guide tbody td{padding:8px 10px;border:1px solid #eae4d6;color:#33413a}
+.guide tbody tr:nth-child(even){background:#fdfbf5}
+.fine{font-size:13px;color:var(--muted);margin-top:8px}
+.ex{border-right:3px solid var(--gold-soft);padding:2px 14px 6px 0;margin:12px 0}
+.ex h4{font-size:15.5px;color:var(--green-800);margin-bottom:2px;font-family:"Cairo",sans-serif}
+.ex p{margin:0;font-size:14.5px;color:#3d4b44}
+.guide details{border:1px solid var(--line);border-radius:11px;padding:10px 13px;margin-bottom:9px;background:#fffdf8}
+.guide details[open]{background:#f8f6ee}
+.guide summary{cursor:pointer;font-weight:600;color:var(--green-800);font-size:15px}
+.guide details p{margin:8px 0 0;font-size:14.5px}
+h2[id],h3[id],article[id]{scroll-margin-top:16px}
