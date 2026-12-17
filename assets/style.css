@@ -191,8 +191,8 @@ h2[id],h3[id],article[id]{scroll-margin-top:16px}
 /* اختيار الورثة */
 .heir-group{margin-bottom:16px}
 .heir-group-title{font-size:13.5px;color:var(--muted);font-family:"Cairo",sans-serif;font-weight:600;margin:0 0 7px;padding-right:2px}
-.heir-btns{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
-.heir-btn{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:56px;padding:10px 13px;border-radius:13px;border:1.6px solid #ddd6c6;background:#fff;color:#26332c;font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-align:right;transition:background .12s,border-color .12s}
+.heir-btns{display:flex;flex-wrap:wrap;gap:8px}
+.heir-btn{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;flex:1 1 140px;min-height:56px;padding:10px 13px;border-radius:13px;border:1.6px solid #ddd6c6;background:#fff;color:#26332c;font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-align:right;transition:background .12s,border-color .12s}
 .heir-btn:active{transform:scale(.985)}
 .heir-btn.on{background:#e9f2ec;border-color:var(--green-600);color:var(--green-900)}
 .hb-count{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:999px;background:var(--green-700);color:#fff;font-size:13.5px;padding:0 6px}
