@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebApplication","@id":"https://mohamedbarakat22334455-cpu.github.io/merath/#app","name":"حاسبة الميراث","alternateName":["حاسبة المواريث","حاسبة الميراث الشرعي","تقسيم الميراث"],"url":"https://mohamedbarakat22334455-cpu.github.io/merath/","applicationCategory":"FinanceApplication","applicationSubCategory":"حاسبة ميراث شرعي","operatingSystem":"Web","browserRequirements":"يعمل في أي متصفح حديث","inLanguage":"ar","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"description":"حاسبة ميراث شرعي عربية تحسب نصيب كل وارث بالفروض والعصبة، وتوضح الحجب والعول والرد مع خطوات الحل، على المذهب الحنفي المعمول به في مصر.","featureList":["حساب فروض الورثة","العصبة وترتيبهم","الحجب وأسبابه","العول والرد","مسألة العمريتين والمشركة","خطوات الحل مفصلة","حساب المبالغ من قيمة التركة"]},
@@ -68,44 +68,65 @@
   </div>
 </section>
 
-<main class="wrap layout" id="calc">
-  <section class="card" aria-labelledby="form-title">
+<main class="wrap wizard" id="calc">
+  <ol class="steps-bar">
+    <li><button type="button" class="step-tab active" data-goto="1" aria-current="step"><span>١</span> مين الورثة؟</button></li>
+    <li><button type="button" class="step-tab" data-goto="2"><span>٢</span> الأعداد</button></li>
+    <li><button type="button" class="step-tab" data-goto="3"><span>٣</span> النتيجة</button></li>
+  </ol>
+
+  <section class="card panel" id="panel-1" aria-labelledby="p1-title">
     <div class="card-head">
-      <h2 id="form-title">الورثة</h2>
-      <span class="hint">اختر من الموجود فقط</span>
+      <h2 id="p1-title">مين الورثة الموجودين؟</h2>
+      <span class="hint">اضغط على كل وارث موجود</span>
     </div>
     <div class="card-body">
-      <form id="heirs-form" autocomplete="off"></form>
-      <div class="estate-row">
-        <label for="estate" style="font-size:14px">قيمة التركة (اختياري)</label>
-        <input id="estate" type="number" inputmode="decimal" min="0" step="any" placeholder="مثال: 1200000">
-      </div>
-      <div class="actions">
-        <button class="btn btn-primary" type="button" id="calc-btn">احسب الأنصبة</button>
-        <button class="btn btn-ghost" type="button" id="reset-btn">تفريغ</button>
-      </div>
+      <div id="heir-grid"></div>
+      <p class="selected-summary empty" id="selected-summary"></p>
       <div class="examples">
-        جرّب مسألة جاهزة:
+        <span>أو جرّب مسألة جاهزة بضغطة:</span>
         <div class="chips" id="examples"></div>
       </div>
     </div>
+    <div class="panel-actions">
+      <button type="button" class="btn btn-primary" data-goto="2">التالي: الأعداد ←</button>
+    </div>
   </section>
 
-  <section class="card sticky" aria-labelledby="res-title" aria-live="polite">
+  <section class="card panel" id="panel-2" hidden aria-labelledby="p2-title">
     <div class="card-head">
-      <h2 id="res-title">النتيجة</h2>
+      <h2 id="p2-title">الأعداد وقيمة التركة</h2>
+      <span class="hint">عدّل العدد بالسهمين</span>
+    </div>
+    <div class="card-body">
+      <div id="counts" class="counts-list"></div>
+      <div class="estate-box">
+        <label for="estate">قيمة التركة (اختياري)</label>
+        <input id="estate" type="number" inputmode="decimal" min="0" step="any" placeholder="مثال: 1200000">
+        <small>لو كتبت الرقم يظهر نصيب كل وارث بالمبلغ.</small>
+      </div>
+    </div>
+    <div class="panel-actions">
+      <button type="button" class="btn btn-ghost" data-goto="1">→ رجوع</button>
+      <button type="button" class="btn btn-primary" id="calc-btn">احسب الأنصبة</button>
+    </div>
+  </section>
+
+  <section class="card panel" id="panel-3" hidden aria-live="polite" aria-labelledby="p3-title">
+    <div class="card-head">
+      <h2 id="p3-title">النتيجة</h2>
       <span class="hint" id="res-hint"></span>
     </div>
-    <div class="card-body" id="result">
-      <div class="placeholder">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#155e45" stroke-width="1.4" aria-hidden="true">
-          <path d="M4 4h16v16H4z" opacity=".35"/><path d="M8 9h8M8 13h8M8 17h5"/>
-        </svg>
-        <p>أدخل الورثة واضغط «احسب الأنصبة» لتظهر النتيجة هنا مع خطوات الحل.</p>
-      </div>
+    <div class="card-body" id="result"></div>
+    <div class="panel-actions">
+      <button type="button" class="btn btn-ghost" data-goto="2">تعديل الورثة</button>
+      <button type="button" class="btn btn-ghost" id="copy-btn">نسخ النتيجة</button>
+      <button type="button" class="btn btn-ghost" id="print-btn">طباعة / PDF</button>
+      <button type="button" class="btn btn-ghost" id="new-btn">مسألة جديدة</button>
     </div>
   </section>
 </main>
+
 
 <section class="guide wrap" id="guide">
   <div class="guide-head">
@@ -208,6 +229,6 @@
 </footer>
 
 <script src="assets/engine.js?v=3" defer></script>
-<script src="assets/app.js?v=3" defer></script>
+<script src="assets/app.js?v=4" defer></script>
 </body>
 </html>

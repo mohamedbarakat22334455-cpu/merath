@@ -159,3 +159,70 @@ footer.site-footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:sp
 .guide summary{cursor:pointer;font-weight:600;color:var(--green-800);font-size:15px}
 .guide details p{margin:8px 0 0;font-size:14.5px}
 h2[id],h3[id],article[id]{scroll-margin-top:16px}
+
+/* ===== المسار ثلاثي الخطوات ===== */
+.wizard{max-width:780px;margin:0 auto;padding:6px 0 44px;display:block}
+.steps-bar{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 14px;flex-wrap:wrap}
+.steps-bar li{flex:1 1 0;min-width:120px}
+.step-tab{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 10px;border-radius:13px;border:1px solid #ddd6c6;background:#fffdf8;color:#41514a;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.step-tab span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e8e2d3;color:#4a5a52;font-size:13px;font-weight:700}
+.step-tab.active{background:var(--green-800);border-color:var(--green-800);color:#f4efe2}
+.step-tab.active span{background:var(--gold);color:#22301f}
+.panel{overflow:visible}
+.panel-actions{display:flex;gap:9px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--line);background:#faf7f0;border-radius:0 0 var(--radius) var(--radius)}
+.panel-actions .btn{flex:1 1 150px;min-height:52px;font-size:15px}
+@media (max-width:520px){
+  .panel-actions{position:sticky;bottom:0;z-index:5;box-shadow:0 -8px 18px rgba(11,46,34,.07);padding:12px 14px}
+  .panel-actions .btn{flex:1 1 100%}
+}
+
+/* اختيار الورثة */
+.heir-group{margin-bottom:16px}
+.heir-group-title{font-size:13.5px;color:var(--muted);font-family:"Cairo",sans-serif;font-weight:600;margin:0 0 7px;padding-right:2px}
+.heir-btns{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.heir-btn{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:56px;padding:10px 13px;border-radius:13px;border:1.6px solid #ddd6c6;background:#fff;color:#26332c;font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-align:right;transition:background .12s,border-color .12s}
+.heir-btn:active{transform:scale(.985)}
+.heir-btn.on{background:#e9f2ec;border-color:var(--green-600);color:var(--green-900)}
+.hb-count{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:999px;background:var(--green-700);color:#fff;font-size:13.5px;padding:0 6px}
+.hb-dec{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;border:1.4px solid #b9c6bd;color:var(--green-800);font-size:16px;line-height:1}
+.hb-check{color:var(--green-700);font-size:16px;font-weight:700}
+.selected-summary{margin:6px 0 12px;padding:11px 13px;border-radius:11px;background:#f4f7f2;border:1px solid #dde7de;font-size:14px;color:#33413a}
+.selected-summary.empty{background:#fbf9f2;border-color:#e8e1d1;color:var(--muted)}
+.selected-summary.warn{background:#fdf2e9;border-color:#f0d9b5;color:#7c3a12}
+
+/* الأعداد */
+.counts-list{display:flex;flex-direction:column;gap:9px;margin-bottom:16px}
+.count-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.cr-label{font-size:15.5px;font-weight:600;color:#26332c}
+.big-stepper{display:flex;align-items:center;gap:6px}
+.big-stepper button{width:46px;height:46px;border-radius:12px;border:1px solid #d3cbb8;background:#f3efe3;color:var(--green-800);font-size:22px;line-height:1;cursor:pointer}
+.big-stepper button:active{background:#e5dec9}
+.big-stepper b{min-width:44px;text-align:center;font-size:19px;color:var(--green-900)}
+.cr-remove{border:1px solid #e6cfc0;background:#fdf2e9;color:#8a3b13;border-radius:10px;padding:10px 14px;font:inherit;font-size:13.5px;cursor:pointer}
+.empty{color:var(--muted);font-size:14.5px}
+.estate-box{display:flex;flex-direction:column;gap:6px;padding:13px;border:1px dashed #d9d2c3;border-radius:12px;background:#fdfbf5}
+.estate-box label{font-size:14.5px;font-weight:600;color:#26332c}
+.estate-box input{min-height:50px;padding:10px 13px;border:1px solid #d9d2c3;border-radius:11px;font:inherit;font-size:16px;background:#fff}
+.estate-box small{color:var(--muted);font-size:12.5px}
+
+/* النتيجة */
+.heir-cards{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:560px){.heir-cards{grid-template-columns:1fr 1fr}}
+.heir-card{border:1px solid #e4ddcc;border-radius:14px;padding:13px 15px;background:#fffdf8;border-right:4px solid var(--gold-soft)}
+.hc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hc-top h3{font-size:17px;color:var(--green-900);font-family:"Cairo",sans-serif;font-weight:700}
+.hc-x{font-size:12.5px;color:var(--muted);font-weight:600}
+.hc-frac{font-size:20px;font-weight:700;color:var(--green-700);font-family:"Amiri",serif}
+.hc-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:5px 0 4px}
+.hc-pct{font-size:14px;font-weight:700;color:#2c4a3c;background:#eef3ee;border-radius:999px;padding:1px 10px}
+.hc-amt{font-size:13.5px;color:#4b5a52;background:#f6f1e3;border-radius:999px;padding:1px 10px}
+.hc-kind{font-size:11.5px;color:var(--muted)}
+.hc-why{font-size:13px;color:#4b5a52;margin:0}
+.steps-wrap{border:1px solid var(--line);border-radius:12px;padding:4px 14px 10px;margin-top:18px;background:#fffdf8}
+.steps-wrap>summary{cursor:pointer;font-weight:700;color:var(--green-800);font-size:15.5px;padding:10px 0}
+.steps-wrap .steps{margin-top:4px}
+@media print{
+  .steps-bar,.panel-actions,.examples,.selected-summary{display:none!important}
+  .heir-cards{grid-template-columns:1fr 1fr}
+  .wizard{max-width:none}
+}
