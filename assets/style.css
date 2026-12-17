@@ -238,3 +238,8 @@ h2[id],h3[id],article[id]{scroll-margin-top:16px}
   .heir-cards{grid-template-columns:1fr 1fr}
   .wizard{max-width:none}
 }
+[hidden]{display:none!important}
+.calc-scope{margin:0 0 14px;padding:12px 15px;border:1px solid var(--line);background:var(--paper);border-radius:12px;font-size:14px}
+.other-heirs{display:flex;gap:10px;align-items:center;padding:8px 10px;margin:0 0 12px;min-height:46px;border:1px solid var(--line);border-radius:10px;font-size:14px;cursor:pointer}
+.other-heirs input{width:20px;height:20px;flex:0 0 20px;accent-color:var(--green-700)}
+.confirm-only{margin-top:12px;min-height:48px;line-height:1.5}
