@@ -172,8 +172,20 @@ h2[id],h3[id],article[id]{scroll-margin-top:16px}
 .panel-actions{display:flex;gap:9px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--line);background:#faf7f0;border-radius:0 0 var(--radius) var(--radius)}
 .panel-actions .btn{flex:1 1 150px;min-height:52px;font-size:15px}
 @media (max-width:520px){
-  .panel-actions{position:sticky;bottom:0;z-index:5;box-shadow:0 -8px 18px rgba(11,46,34,.07);padding:12px 14px}
-  .panel-actions .btn{flex:1 1 100%}
+  .panel-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px}
+  .panel-actions .btn{min-height:50px;font-size:14.5px;flex:none}
+  #panel-1 .panel-actions,#panel-2 .panel-actions{display:flex;position:sticky;bottom:0;z-index:5;box-shadow:0 -8px 18px rgba(11,46,34,.07)}
+  #panel-1 .panel-actions .btn,#panel-2 .panel-actions .btn{flex:1 1 100%}
+  #panel-3 .panel-actions{position:static;box-shadow:none}
+  .site-header .wrap{flex-direction:column;align-items:stretch;gap:9px;min-height:auto;padding:10px 0 12px}
+  .brand strong{font-size:19px}
+  .brand .mark{width:38px;height:38px;flex-basis:38px}
+  .site-nav{justify-content:flex-start;gap:5px}
+  .site-nav a{font-size:12.5px;padding:6px 10px}
+  .hero{padding:22px 0 4px}
+  .steps-bar li{min-width:0}
+  .step-tab{font-size:12.5px;min-height:46px;gap:5px;padding:6px 6px}
+  .step-tab span{width:20px;height:20px;font-size:11.5px}
 }
 
 /* اختيار الورثة */
