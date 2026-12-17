@@ -62,9 +62,9 @@
         wrap.innerHTML = '<label class="chk"><input type="checkbox" data-key="' + f.key + '"><span>' + f.label + '</span></label>';
       } else {
         wrap.innerHTML = '<span>' + f.label + (f.note ? '<small>' + f.note + '</small>' : '') + '</span>' +
-          '<span class="stepper"><button type="button" data-step="-1" aria-label="أنقص">−</button>' +
+          '<span class="stepper"><button type="button" data-step="1" aria-label="أزد">+</button>' +
           '<input type="number" min="0" max="' + f.max + '" value="0" data-key="' + f.key + '" inputmode="numeric" aria-label="' + f.label + '">' +
-          '<button type="button" data-step="1" aria-label="أزد">+</button></span>';
+          '<button type="button" data-step="-1" aria-label="أنقص">−</button></span>';
       }
       body.appendChild(wrap);
     });

@@ -122,8 +122,8 @@
 
     if (s.husband) setF('husband', anyDesc ? F(1, 4) : F(1, 2), anyDesc ? 'الربع لوجود الفرع الوارث' : 'النصف لعدم الفرع الوارث');
     if (s.wives) setF('wives', anyDesc ? F(1, 8) : F(1, 4), anyDesc ? 'الثمن لوجود الفرع الوارث' : 'الربع لعدم الفرع الوارث');
-    if (s.father && anyDesc) setF('father', F(1, 6), maleDesc ? 'السدس مع الفرع الوارث الذكر' : 'السدس مع الفرع الوارث الأنثى، والباقي تعصيبًا');
-    if (s.grandfather && anyDesc) setF('grandfather', F(1, 6), maleDesc ? 'السدس مع الفرع الوارث الذكر، والجد كالأب عند عدمه' : 'السدس مع الفرع الوارث الأنثى، والباقي تعصيبًا، والجد كالأب عند عدمه');
+    if (s.father && anyDesc) setF('father', F(1, 6), maleDesc ? 'السدس مع الفرع الوارث الذكر' : 'السدس مع الفرع الوارث الأنثى');
+    if (s.grandfather && anyDesc) setF('grandfather', F(1, 6), maleDesc ? 'السدس مع الفرع الوارث الذكر، والجد كالأب عند عدمه' : 'السدس مع الفرع الوارث الأنثى، والجد كالأب عند عدمه');
     if (s.grandmothers) setF('grandmothers', F(1, 6), 'السدس للجدة أو الجدات عند عدم الأم، يقسم بينهن بالتساوي');
 
     var sibCount = s.fullBrothers + s.fullSisters + s.paternalBrothers + s.paternalSisters + s.uterine;
